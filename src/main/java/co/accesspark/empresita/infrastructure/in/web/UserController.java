@@ -1,5 +1,6 @@
 package co.accesspark.empresita.infrastructure.in.web;
 
+import co.accesspark.empresita.application.UserUseCase;
 import co.accesspark.empresita.domain.model.User;
 import co.accesspark.empresita.domain.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("user")
 @RequiredArgsConstructor
 public class UserController {
-    private final UserService userService;
+    private final UserUseCase userUseCase;
 
     @PostMapping
     public ResponseEntity<User> save(@RequestBody UserDto userDto) {
@@ -21,6 +22,6 @@ public class UserController {
         user.setName(userDto.getName());
         user.setCity(userDto.getCity());
         user.setAge(userDto.getAge());
-        return ResponseEntity.ok(userService.save(user));
+        return ResponseEntity.ok(userUseCase.save(user));
     }
 }
